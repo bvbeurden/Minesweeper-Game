@@ -2,8 +2,12 @@ import pygame
 import random
 pygame.init()
 
+############ CHANGE THESE VARIABLES FOR DIFFERENT GAME DIFFICULTY ###################
 ROWS = 25
 COLS = 20
+NR_OF_MINES = ROWS * COLS // 10
+#####################################################################################
+
 SQUARE_SIZE = 25
 MENU_HEIGHT = SQUARE_SIZE * 3
 
@@ -17,11 +21,11 @@ GO_FONT = pygame.font.SysFont("Helvetica", int(SQUARE_SIZE * 0.8), bold=True)
 win = pygame.display.set_mode((COLS * SQUARE_SIZE,MENU_HEIGHT + ROWS * SQUARE_SIZE))
 pygame.display.set_caption("Minesweeper")
 
-mine_img = pygame.image.load("./minesweeper/images/mine.png")
+mine_img = pygame.image.load("Minesweeper-Game/images/mine.png")
 mine_img = pygame.transform.scale(mine_img, (int(SQUARE_SIZE * 0.8), int(SQUARE_SIZE * 0.8)))
 mine_img_menu = pygame.transform.scale(mine_img, (int(SQUARE_SIZE * 1.2), int(SQUARE_SIZE * 1.2)))
 
-flag_img = pygame.image.load("./minesweeper/images/flag.png")
+flag_img = pygame.image.load("Minesweeper-Game/images/flag.png")
 flag_img = pygame.transform.scale(flag_img, (int(SQUARE_SIZE * 0.8), int(SQUARE_SIZE * 0.8)))
 flag_img_menu = pygame.transform.scale(flag_img, (int(SQUARE_SIZE * 1.5), int(SQUARE_SIZE * 1.5)))
 
@@ -133,7 +137,7 @@ class Game():
         self.total_squares = rows * cols
         self.visible_squares = 0
         self.flagged_squares = 0
-        self.number_of_mines = self.total_squares // 10
+        self.number_of_mines = NR_OF_MINES
         self.squares = self.create_level()
 
     def generate_bombs(self, squares) -> None:
